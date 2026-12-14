@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Por Dentro dos Apps</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="palco-geral">
+    <!-- Cabeçalho superior em destaque -->
+    <header class="topo-site">
+      <div class="topo-site-inner">
+        <span class="subtitulo-topo">OBJETO DE APRENDIZAGEM • LETRAMENTO DIGITAL</span>
+        <h1 class="titulo-principal">Por Dentro dos Apps</h1>
+        <p class="descricao-topo">Descubra quais linguagens dão vida aos aplicativos que você usa e o que observar com atenção.</p>
+      </div>
+    </header>
+
+    <div class="janela-app">
+      <!-- Menu lateral com aplicativos e botões de acessibilidade logo abaixo -->
+      <aside class="sidebar" aria-label="Escolha o aplicativo e acessibilidade">
+        <div class="marca">
+          <strong>Aplicativos</strong>
+          <span>Escolha um para explorar</span>
+        </div>
+
+        <nav id="lista-apps" class="menu-apps"></nav>
+
+        <div class="controles-acessibilidade" aria-label="Controles de acessibilidade">
+          <span class="rotulo-acessibilidade">Acessibilidade</span>
+          <button type="button" id="btn-audio" class="btn-acessibilidade" aria-pressed="false">
+            Audiodescrição: Off
+          </button>
+
+          <button type="button" id="btn-leitura" class="btn-acessibilidade" aria-pressed="false">
+            Texto Maior: Off
+          </button>
+        </div>
+      </aside>
+
+      <!-- Área principal ampla e objetiva -->
+      <main class="conteudo">
+        <header class="cabecalho-app">
+          <h2 id="titulo-app">Música</h2>
+          <p id="resumo-app"></p>
+        </header>
+
+        <!-- 3 botões simples para escolher a camada -->
+        <div class="abas-camadas" role="group" aria-label="Camadas do aplicativo">
+          <button type="button" class="aba-btn" data-camada="tela" aria-pressed="true">
+            1. Tela e Visual
+          </button>
+          <button type="button" class="aba-btn" data-camada="acoes" aria-pressed="false">
+            2. Regras e Ações
+          </button>
+          <button type="button" class="aba-btn" data-camada="dados" aria-pressed="false">
+            3. Dados e Bastidores
+          </button>
+        </div>
+
+        <!-- Resultado limpo: linguagens da camada + dica de letramento -->
+        <section class="painel-resultado" aria-live="polite">
+          <p id="explicacao-camada" class="explicacao-camada"></p>
+
+          <div id="grid-linguagens" class="grid-linguagens"></div>
+
+          <div class="dica-letramento">
+            <strong>Atenção no uso digital:</strong>
+            <span id="texto-letramento"></span>
+          </div>
+        </section>
+
+        <!-- Seção: Principais linguagens para desenvolvimento de apps -->
+        <section class="secao-bloco" aria-labelledby="tit-principais">
+          <div class="cabecalho-secao">
+            <h2 id="tit-principais">Principais Linguagens no Desenvolvimento de Apps</h2>
+            <span>Selecione uma linguagem para explorar</span>
+          </div>
+          <div id="grid-principais" class="grid-principais"></div>
+        </section>
+
+        <!-- Seção de Quiz com 6 perguntas específicas e mais espaço -->
+        <section class="secao-quiz" aria-labelledby="tit-quiz">
+          <div class="cabecalho-secao">
+            <h2 id="tit-quiz">Quiz Interativo de Aprendizagem</h2>
+            <span id="placar-quiz">Acertos neste app: 0 de 6</span>
+          </div>
+
+          <div id="caixa-desafio" class="caixa-desafio" aria-live="polite">
+            <div class="topo-desafio">
+              <span id="tag-tema-quiz" class="tag-tema-quiz"></span>
+              <span id="contador-desafio" class="contador-desafio"></span>
+            </div>
+
+            <p id="pergunta-desafio" class="pergunta-desafio"></p>
+
+            <div id="opcoes-desafio" class="opcoes-desafio"></div>
+
+            <p id="feedback-desafio" class="feedback-desafio"></p>
+
+            <div class="navegacao-desafio">
+              <button type="button" id="btn-pergunta-anterior" class="btn-nav-quiz">
+                ← Pergunta anterior
+              </button>
+              <button type="button" id="btn-proxima-pergunta" class="btn-nav-quiz">
+                Próxima pergunta →
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal com história, utilidade e audiodescrição da linguagem -->
+  <div id="modal-linguagem" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal-caixa">
+      <div class="modal-topo">
+        <div class="modal-identidade">
+          <div id="modal-midia"></div>
+          <h2 id="modal-titulo">Linguagem</h2>
+        </div>
+
+        <div class="modal-acoes">
+          <button type="button" id="btn-audio-modal" class="btn-audio-modal">
+            Ouvir detalhes
+          </button>
+          <button type="button" id="btn-fechar-modal" class="btn-fechar" aria-label="Fechar janela">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-corpo">
+        <div class="bloco-info">
+          <h3>Descrição da Imagem</h3>
+          <p id="modal-desc-img"></p>
+        </div>
+
+        <div class="bloco-info">
+          <h3>História da Linguagem</h3>
+          <p id="modal-historia"></p>
+        </div>
+
+        <div class="bloco-info">
+          <h3>Para que Serve</h3>
+          <p id="modal-para-que-serve"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
